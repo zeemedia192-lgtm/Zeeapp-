@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">Zee Welcome Caller</string>
+    <string name="welcome_message_text">नमस्कार! Zee प्रिंटिंग सेंटर में आपका स्वागत है। आपकी कॉल हमारे लिए महत्वपूर्ण है। कृपया लाइन पर बने रहें, हम अभी आपसे बात करते हैं। धन्यवाद!</string>
+    <string name="call_channel_name">Incoming Call Status</string>
+    <string name="call_channel_desc">Zee Welcome Caller की सक्रिय कॉल स्थिति और ऑटो-आंसर सूचनाएँ</string>
+</resources>
