@@ -3,6 +3,7 @@ import JSZip from 'jszip';
 import { Download } from 'lucide-react';
 import { ANDROID_PROJECT_FILES, WELCOME_MESSAGE_HI } from './data/androidProjectFiles';
 import { CAMERA_TEST_PROJECT_FILES } from './data/cameraTestProjectFiles';
+import { addGradleWrapperToZip } from './utils/gradleWrapperBundle';
 import { CameraTestView } from './components/CameraTestView';
 import { FeasibilitySection } from './components/FeasibilitySection';
 import { AudioStudioSection } from './components/AudioStudioSection';
@@ -29,7 +30,9 @@ export default function App() {
         rootFolder.file(file.path, file.content);
       }
 
-      const blob = await zip.generateAsync({ type: 'blob' });
+      await addGradleWrapperToZip(rootFolder, 'VivoCamTest');
+
+      const blob = await zip.generateAsync({ type: 'blob', platform: 'UNIX' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -37,7 +40,9 @@ export default function App() {
       a.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-      setDownloadMessage('VivoCamTest-AndroidProject.zip सफलतापूर्वक डाउनलोड हो गई।');
+      setDownloadMessage(
+        'VivoCamTest-AndroidProject.zip डाउनलोड हो गई (gradlew, gradlew.bat, gradle-wrapper.jar, gradle-wrapper.properties व GitHub Actions सहित)।'
+      );
     } catch {
       setDownloadMessage('ZIP बनाने में त्रुटि आई। कृपया दोबारा प्रयास करें।');
     } finally {
@@ -57,12 +62,14 @@ export default function App() {
         rootFolder.file(file.path, file.content);
       }
 
+      await addGradleWrapperToZip(rootFolder, 'ZeeWelcomeCaller');
+
       if (attachedAudioBlob && attachedAudioName) {
         const buffer = await attachedAudioBlob.arrayBuffer();
         rootFolder.file(`app/src/main/assets/${attachedAudioName}`, buffer);
       }
 
-      const blob = await zip.generateAsync({ type: 'blob' });
+      const blob = await zip.generateAsync({ type: 'blob', platform: 'UNIX' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -72,8 +79,8 @@ export default function App() {
 
       setDownloadMessage(
         attachedAudioName
-          ? `ZeeWelcomeCaller-AndroidProject.zip डाउनलोड हो गई (${attachedAudioName} सहित)।`
-          : 'ZeeWelcomeCaller-AndroidProject.zip सफलतापूर्वक डाउनलोड हो गई।'
+          ? `ZeeWelcomeCaller-AndroidProject.zip डाउनलोड हो गई (Gradle 8.9 Wrapper व ${attachedAudioName} सहित)।`
+          : 'ZeeWelcomeCaller-AndroidProject.zip डाउनलोड हो गई (gradlew, gradlew.bat, gradle-wrapper.jar, gradle-wrapper.properties व GitHub Actions सहित)।'
       );
     } catch {
       setDownloadMessage('ZIP बनाने में त्रुटि आई। कृपया दोबारा प्रयास करें।');

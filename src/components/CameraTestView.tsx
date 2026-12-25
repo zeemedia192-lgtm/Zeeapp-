@@ -216,7 +216,7 @@ export function CameraTestView({ onDownloadZip, isZipping }: CameraTestViewProps
               02. पूरा Kotlin / Camera2 सोर्स कोड ({CAMERA_TEST_PROJECT_FILES.length} फ़ाइलें)
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              छोटा, सीधा और बिना अनावश्यक लाइब्रेरी के — Android Studio (Ladybug 2024.2+) में तुरंत खोलें।
+              छोटा, सीधा और बिना अनावश्यक लाइब्रेरी के — ZIP में <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">gradlew</code> (0755), <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">gradlew.bat</code>, <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">gradle-wrapper.jar</code>, <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">gradle-wrapper.properties</code> (Gradle 8.9) और GitHub Actions workflow शामिल हैं।
             </p>
           </div>
           <button

@@ -136,7 +136,7 @@ export function CodeAndApkSection({
               03. पूरा Native Android प्रोजेक्ट (Kotlin + Jetpack Compose)
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
-              सभी {ANDROID_PROJECT_FILES.length} असली प्रोजेक्ट फ़ाइलें (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">compileSdk 35</code>, <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">minSdk 26</code>, DataStore, InCallService, Material 3)। कोई नकली या placeholder कोड नहीं।
+              सभी {ANDROID_PROJECT_FILES.length} असली प्रोजेक्ट फ़ाइलें (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">compileSdk 35</code>, <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">minSdk 26</code>, DataStore, InCallService, Material 3) तथा ZIP में Gradle 8.9 Wrapper (<code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">gradlew</code>, <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">gradlew.bat</code>, <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">gradle-wrapper.jar</code>, <code className="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">gradle-wrapper.properties</code>) और GitHub Actions workflow।
             </p>
           </div>
           <button
